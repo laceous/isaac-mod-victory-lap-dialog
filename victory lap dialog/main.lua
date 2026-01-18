@@ -382,7 +382,8 @@ function mod:removeGridEntity(gridIdx, pathTrail, keepDecoration, update)
 end
 
 function mod:isAnyChallenge()
-  return Isaac.GetChallenge() ~= Challenge.CHALLENGE_NULL
+  return Isaac.GetChallenge() ~= Challenge.CHALLENGE_NULL or
+         (REPENTOGON and game:GetSeeds():IsCustomRun() and DailyChallenge.GetChallengeParams():GetEndStage() > 0)
 end
 
 function mod:isIsaac()
