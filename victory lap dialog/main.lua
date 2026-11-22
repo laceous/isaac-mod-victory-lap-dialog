@@ -254,7 +254,7 @@ function mod:overrideInput()
 end
 
 function mod:getButtonAction()
-  local keyboard = 0
+  local keyboard = (REPENTANCE_PLUS and not REPENTOGON) and -2 or 0
   
   if mod.input.isButtonTriggered(Keyboard.KEY_LEFT, keyboard) then
     return ButtonAction.ACTION_LEFT
