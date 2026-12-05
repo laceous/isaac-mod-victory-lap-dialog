@@ -266,6 +266,13 @@ function mod:getButtonAction()
   
   for i = 0, game:GetNumPlayers() - 1 do
     local controller = game:GetPlayer(i).ControllerIndex
+    if REPENTANCE_PLUS and not REPENTOGON then -- thanks nicalis
+      if controller == 0x100000000 - 2 then
+        controller = -2 -- normalize keyboard
+      else
+        controller = controller + 1 -- sync up ControllerIndex and Input
+      end
+    end
     
     if controller > keyboard then
       if mod.input.isActionTriggered(ButtonAction.ACTION_LEFT, controller) then
